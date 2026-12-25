@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cecilia Movies</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101018;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #191923;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: #ff3155;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+}
+
+.hero {
+  padding: 45px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #310d32, #141421);
+}
+
+.hero h1 {
+  font-size: 34px;
+}
+
+.hero p {
+  color: #ccc;
+}
+
+input {
+  padding: 14px;
+  width: 90%;
+  max-width: 400px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+h2 {
+  padding: 0 20px;
+}
+
+.movies {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 20px;
+}
+
+.movie {
+  background: #20202b;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 15px;
+}
+
+.poster {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+  background: linear-gradient(140deg, #7c164d, #16162d);
+}
+
+.movie h3 {
+  font-size: 16px;
+}
+
+.movie p {
+  color: #bbb;
+  font-size: 13px;
+}
+
+button {
+  background: #ff3155;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+}
+
+@media (min-width: 700px) {
+  .movies {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎬 CECILIA MOVIES</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#movies">Movies</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Welcome to Cecilia Movies</h1>
+  <p>Your entertainment world. Discover movies you love!</p>
+  <input id="search" placeholder="Search for a movie...">
+</section>
+
+<h2>🔥 Latest Movies</h2>
+
+<div class="movies" id="movies">
+
+  <div class="movie">
+    <div class="poster">🎬</div>
+    <h3>Movie One</h3>
+    <p>Action | HD</p>
+    <button onclick="downloadMovie('')">Download</button>
+  </div>
+
+  <div class="movie">
+    <div class="poster">🍿</div>
+    <h3>Movie Two</h3>
+    <p>Romance | HD</p>
+    <button onclick="downloadMovie('')">Download</button>
+  </div>
+
+  <div class="movie">
+    <div class="poster">🎭</div>
+    <h3>Movie Three</h3>
+    <p>Comedy | HD</p>
+    <button onclick="downloadMovie('')">Download</button>
+  </div>
+
+  <div class="movie">
+    <div class="poster">🌟</div>
+    <h3>Movie Four</h3>
+    <p>Drama | HD</p>
+    <button onclick="downloadMovie('')">Download</button>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Cecilia Movies | All Rights Reserved
+</footer>
+
+<script>
+document.getElementById("search").addEventListener("input",
+function() {
+  let search = this.value.toLowerCase();
+  document.querySelectorAll(".movie").forEach(function(movie) {
+    movie.style.display =
+      movie.innerText.toLowerCase().includes(search)
+      ? "" : "none";
+  });
+});
+
+function downloadMovie(link) {
+  if (!link) {
+    alert("Movie download link coming soon!");
+    return;
+  }
+  window.location.href = link;
+}
+</script>
+
+</body>
+</html>
